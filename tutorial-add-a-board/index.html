@@ -1,0 +1,1299 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="NetBox plugin for a labgrid hardware lab: board wiring, setups, checks and proposals">
+      
+      
+      
+        <link rel="canonical" href="https://tfcollinsinc.github.io/netbox-dut-docs/tutorial-add-a-board/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../data-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Tutorial: add a board - netbox-dut</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tutorial-add-a-board" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="netbox-dut" class="md-header__button md-logo" aria-label="netbox-dut" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            netbox-dut
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tutorial: add a board
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="netbox-dut" class="md-nav__button md-logo" aria-label="netbox-dut" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    netbox-dut
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial: add a board
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorial: add a board
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the wizard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Board
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-support-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Support PC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Wiring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Wiring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uart-and-jtag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UART and JTAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sd-mux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SD mux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-review-and-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Review and Create
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finish-on-the-support-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finish on the support PC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finish on the support PC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#look-at-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Look at the result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-agent-proposes-a-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the agent proposes a change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doing-it-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doing it by hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent-and-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before you start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-the-wizard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open the wizard
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-board" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Board
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-support-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Support PC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Wiring
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Step 4: Wiring">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#power" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uart-and-jtag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UART and JTAG
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sd-mux" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SD mux
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ethernet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ethernet
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-review-and-create" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Review and Create
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#finish-on-the-support-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Finish on the support PC
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Finish on the support PC">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reading-the-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading the checks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#look-at-the-result" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Look at the result
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#if-the-agent-proposes-a-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        If the agent proposes a change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#doing-it-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Doing it by hand
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tutorial-add-a-board">Tutorial: add a board<a class="headerlink" href="#tutorial-add-a-board" title="Permanent link">&para;</a></h1>
+<p>This walks through adding one new board to NetBox with the <strong>Add board</strong> wizard, then finishing
+the setup on its support PC. You only do this now and then, so every step is spelled out. By the
+end you will have:</p>
+<ul>
+<li>the <strong>board</strong> <code>zcu102-ad9081-b</code>, a ZCU102 carrier with an AD9081, in NetBox;</li>
+<li>its <strong>power plug</strong> <code>zcu102-ad9081-b-power</code>, a Home Assistant switch;</li>
+<li>its UART and JTAG cables recorded on the <strong>support PC</strong> <code>lab-pc-4</code>, and its IP address;</li>
+<li>a <strong>Board</strong> record with its Setup, and the board's exporter config and coordinator place on the
+  PC side;</li>
+<li>the agent's checks confirming that NetBox and the lab agree.</li>
+</ul>
+<p>The wizard asks five sets of questions (Board, Support PC, Setup, Wiring, Review) and writes
+<strong>nothing</strong> to NetBox until you press <strong>Create</strong> on the last one. You can go back to any step,
+and your answers are kept while you do. After Create, a <strong>Finish</strong> page lists the few things
+left to do on the support PC and ticks them off as the agent sees them done.</p>
+<p>The screenshots come from a local dev NetBox (NetBox 4.7.2 with netbox-dut). Your menus look the
+same; your names, paths and addresses will differ. <a href="../data-model/">How a lab is described in
+NetBox</a> explains why the objects the wizard creates look the way they do.</p>
+<h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
+<p><strong>Permissions.</strong> You need a NetBox user who may add boards. If the <strong>Add board</strong> menu entry is
+missing, or step 1 lists permissions you lack, ask an administrator; the full list is in
+<a href="../operations/#permissions-for-the-add-board-wizard">Permissions for the Add board wizard</a>.</p>
+<p><strong>Things that exist once per NetBox.</strong> Most labs have them already. The wizard picks them from
+dropdowns and says so when one is missing:</p>
+<table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Example</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A site</td>
+<td><code>Lab</code></td>
+<td>Organization → Sites</td>
+</tr>
+<tr>
+<td>Device roles</td>
+<td><code>dut</code>, <code>labgrid-console-server</code> (support PCs), <code>labgrid-power</code> (plugs)</td>
+<td>Devices → Device Roles</td>
+</tr>
+<tr>
+<td>Device type for the board</td>
+<td><code>ZCU102</code>, ideally with component templates: console ports <code>UART</code> and <code>JTAG</code>, power port <code>Power 1</code>, interface <code>eth0</code></td>
+<td>Devices → Device Types</td>
+</tr>
+<tr>
+<td>Device type for the plug</td>
+<td><code>Home Assistant switch</code>, with one power outlet template <code>1</code> (so Review says "Use outlet 1 of the new plug"; a type without one gets "Add outlet 1")</td>
+<td>Devices → Device Types</td>
+</tr>
+<tr>
+<td>A prefix for the board's IP</td>
+<td><code>192.0.2.0/24</code></td>
+<td>IPAM → Prefixes</td>
+</tr>
+</tbody>
+</table>
+<p>Component templates on the board's device type save work: every new ZCU102 gets its ports, named
+the way netbox-dut expects (a console port whose name starts with <code>JTAG</code> is the JTAG connection;
+any other console port is the UART). Without them, the wizard adds the ports it needs.</p>
+<p><strong>Facts about the hardware.</strong> Gather these first:</p>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Example</th>
+<th>How to find it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The board's name</td>
+<td><code>zcu102-ad9081-b</code></td>
+<td>It becomes the coordinator place name; CI and people find the board by it. Lowercase, no spaces.</td>
+</tr>
+<tr>
+<td>Carrier and chip</td>
+<td><code>zcu102</code>, <code>ad9081</code></td>
+<td>The carrier board and the daughter board or chip on it.</td>
+</tr>
+<tr>
+<td>Which support PC its USB cables plug into</td>
+<td><code>lab-pc-4</code></td>
+<td><code>hostname -s</code> on the PC.</td>
+</tr>
+<tr>
+<td>Which serial adapter is the board's console</td>
+<td><code>FT7QX2B1</code>, port <code>if01</code></td>
+<td>Plug the board's USB cable in; the wizard lists the PC's adapters. On a PC without the agent yet, <code>ls -l /dev/serial/by-id/</code> on the PC.</td>
+</tr>
+<tr>
+<td>What switches its power</td>
+<td>Home Assistant entity <code>switch.lab_plug_4</code></td>
+<td>Home Assistant → Settings → Entities, or the PDU and outlet number.</td>
+</tr>
+<tr>
+<td>Its IP address</td>
+<td><code>192.0.2.87/24</code> (a DHCP reservation)</td>
+<td>Your DHCP server. Include the prefix length.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Plug the cables in first</strong> if you can. When the support PC runs the agent, the wizard lists
+what the agent's last scan found on the PC, so you pick the serial adapter and JTAG cable from a
+list instead of typing their paths.</p>
+<h2 id="open-the-wizard">Open the wizard<a class="headerlink" href="#open-the-wizard" title="Permanent link">&para;</a></h2>
+<p>Open <strong>DUT lab → Add board</strong>, or the <strong>Add board</strong> button on <strong>DUT lab → Boards</strong>.</p>
+<p><img alt="The Boards list with its Add board button" src="../images/tutorial/01-boards-add-button.png" /></p>
+<p>A row of steps runs across the top of every page. Finished steps turn green and are links back.
+<strong>Start over</strong> forgets every answer. Every field has its help text right under it.</p>
+<p>If you left a board unfinished earlier, <strong>Add board</strong> first says so ("You have an unfinished
+board ... (step 3 of 5: Setup)") and offers <strong>Continue</strong> or <strong>Start over</strong>.</p>
+<h2 id="step-1-board">Step 1: Board<a class="headerlink" href="#step-1-board" title="Permanent link">&para;</a></h2>
+<p>The board itself: its name, model and where it sits.</p>
+<p><img alt="Step 1: name zcu102-ad9081-b, device type ZCU102, carrier zcu102, chip ad9081, site Lab" src="../images/tutorial/02-step-board.png" /></p>
+<ol>
+<li><strong>Name</strong>: <code>zcu102-ad9081-b</code>. This must equal the labgrid place name.</li>
+<li><strong>Device type</strong>: <code>ZCU102</code>. The line under it lists the ports this type creates, so the
+    Wiring step is no surprise.</li>
+<li><strong>Carrier</strong>: <code>zcu102</code>. <strong>Chip / daughter board</strong>: <code>ad9081</code>. They become the place's
+    <code>carrier</code> and <code>daughter-board</code> tags. Leave the chip empty for a board without one, such as a
+    Raspberry Pi.</li>
+<li><strong>Site</strong>: <code>Lab</code>. <strong>Location</strong> and <strong>Rack</strong> are optional.</li>
+<li><strong>Role</strong>: leave it at <code>dut</code>.</li>
+<li><strong>Runner label</strong>: only if a GitHub runner is tied to this board.</li>
+<li><strong>Next</strong>.</li>
+</ol>
+<p>If the name is taken, the step stays put and says so in red. If the coordinator already has a
+place with that name, you get a warning to tick before you can go on (when the board already runs
+under labgrid, adopting it through its proposal may be what you want). "Couldn't check the
+coordinator" is only information: NetBox could not ask the coordinator, so that check was skipped.</p>
+<h2 id="step-2-support-pc">Step 2: Support PC<a class="headerlink" href="#step-2-support-pc" title="Permanent link">&para;</a></h2>
+<p>The PC the board's USB cables plug into. Its <code>labgrid-exporter</code> serves the board to the
+coordinator, and its agent checks the board.</p>
+<p><img alt="Step 2: an existing PC, lab-pc-4, agent seen minutes ago" src="../images/tutorial/03-step-pc.png" /></p>
+<ol>
+<li>Leave <strong>An existing PC</strong> selected.</li>
+<li><strong>PC</strong>: <code>lab-pc-4</code>. Each PC shows when its agent last reported ("agent seen 0 min ago"); if
+    that report is under an hour old, the next steps list the PC's hardware, and if it is older
+    you get a warning and type paths instead of picking them.</li>
+<li><strong>Next</strong>.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">If the PC is new</p>
+<p>Choose <strong>A new PC</strong> and type its short hostname (<code>hostname -s</code> on the PC), its device type
+and site. The wizard adds it with the <code>labgrid-console-server</code> role. A new PC has no agent
+report yet, so step 4 asks you to type the serial path and the JTAG cable's USB serial, and
+the Finish page starts with installing the agent.</p>
+<p><img alt="Step 2 with A new PC: hostname lab-pc-5, device type Lab PC" src="../images/tutorial/03b-step-pc-new.png" /></p>
+</div>
+<h2 id="step-3-setup">Step 3: Setup<a class="headerlink" href="#step-3-setup" title="Permanent link">&para;</a></h2>
+<p>A Setup says how the board boots and which connections it needs. The step lists every Setup with
+the connections it requires (blue) and its boot strategy. Setups that need hardware the PC's scan
+did not find, such as a JTAG cable or Vivado, are dimmed and warn when picked.</p>
+<p><img alt="Step 3: the Setup cards, zynqmp-jtag picked" src="../images/tutorial/04-step-setup.png" /></p>
+<ol>
+<li>Pick <strong>zynqmp-jtag</strong>: the ZCU102 boots over JTAG. It needs power, UART, JTAG and Ethernet,
+    so step 4 asks for exactly those.</li>
+<li>Check the <strong>template variables</strong> that open under the picked card. <code>root_target</code> is the JTAG
+    target of the ARM cluster: <code>1</code> on ZynqMP boards, already filled in. Leave
+    <code>microblaze_target</code> empty unless the design has a MicroBlaze. A variable the Setup has a
+    default for shows it greyed ("Setup default: ..."); leave it empty to use that default, so
+    the board follows any later change to it. Only what is in the boxes is stored on the board.</li>
+<li><strong>Kuiper boot files</strong> are optional; leave them closed unless the board needs a specific
+    Kuiper release or files.</li>
+<li><strong>Next</strong>.</li>
+</ol>
+<h2 id="step-4-wiring">Step 4: Wiring<a class="headerlink" href="#step-4-wiring" title="Permanent link">&para;</a></h2>
+<p>What each of the board's ports is cabled to, one section per connection the Setup needs. The
+<strong>Board port</strong> dropdown in each section offers the device type's ports of that kind; the wizard
+never renames a port.</p>
+<h3 id="power">Power<a class="headerlink" href="#power" title="Permanent link">&para;</a></h3>
+<p><img alt="Step 4, Power: a new plug, Home Assistant switch, entity switch.lab_plug_4" src="../images/tutorial/05a-step-wiring-power.png" /></p>
+<ol>
+<li>
+<p><strong>Power from</strong>:</p>
+<ul>
+<li><strong>A free outlet already in NetBox</strong> if the board is on a PDU or plug NetBox knows: pick the
+  outlet. Only outlets with no cable are listed, grouped by device and power type. Greyed
+  outlets are ones labgrid could not switch, with the reason: the device has no power type in
+  NetBox, its power settings lack something the type needs (e.g. an APC PDU's address), or
+  the outlet's name is not something labgrid can read as the outlet. For example an APC PDU
+  outlet named <code>Outlet 4</code> is greyed, because labgrid needs the number alone, and so is one
+  named <code>04</code> or <code>010</code>, which labgrid would read as a different number: rename it to <code>4</code> or
+  <code>10</code> in NetBox (or pick another outlet). Some plugs switch as a whole (a
+  Tasmota or Home Assistant plug, or a Kasa strip NetBox knows with one outlet): an outlet on
+  one whose other outlets already feed a board is greyed too, because power-cycling your
+  board would cycle that one. If its other outlets are free, or a one-outlet Kasa plug's
+  outlet is named like a socket (<code>3</code>), Wiring warns and asks you to tick "I understand".</li>
+<li>
+<p><strong>A new plug</strong> otherwise, as here. <strong>Plug name</strong> is filled in for you
+  (<code>zcu102-ad9081-b-power</code>). <strong>Plug device type</strong>: <code>Home Assistant switch</code>.
+  <strong>Power type</strong>: <code>Home Assistant switch</code>. <strong>Home Assistant entity_id</strong>:
+  <code>switch.lab_plug_4</code>.</p>
+<p>A power type that picks an outlet on the device asks for it as <strong>Outlet: ...</strong>, for
+example <strong>Outlet: Outlet number</strong> for an APC PDU. labgrid does not store that answer
+anywhere else: it reads it back from the name of the NetBox outlet the board is cabled
+to, and how it reads the name depends on how many outlets the plug has. So the wizard
+checks that your answer comes back unchanged:</p>
+<ul>
+<li><strong>The plug's device type has no outlets of its own.</strong> The plug gets one outlet, named
+  after your answer (<code>5</code>); Review shows "Add outlet 5". A plug that switches as a whole
+  (a single smart plug, or a power type with no outlet setting) leaves the answer blank,
+  and the outlet is named <code>1</code>. labgrid always switches a one-outlet plug whole, so a
+  socket number such as <code>2</code> is refused here.</li>
+<li><strong>The device type comes with outlets</strong> (outlet templates, e.g. a 4-socket strip with
+  outlets <code>1</code> to <code>4</code>). NetBox gives the new plug all of them, and the board is cabled to
+  the one your answer names; the wizard never adds another next to them. Review shows
+  "Use outlet 2 of the new plug (from its device type)". If your answer names none of
+  them, Wiring lists the outlets the type comes with. A blank answer (the whole device)
+  is refused for a type with several outlets, because labgrid would read outlet <code>1</code> as
+  socket 1, not the whole strip: give the socket.</li>
+</ul>
+<p>One board gets one outlet, so a list such as <code>1,2</code> is refused.</p>
+</li>
+</ul>
+</li>
+<li>
+<p>The blue box names the environment variables the PC will need for this power type, here
+    <code>HOMEASSISTANT_URL</code> and <code>HOMEASSISTANT_TOKEN</code>. Only the names: <strong>URLs, tokens and passwords
+    never go into NetBox</strong>. They go in a file on the PC at the end.</p>
+</li>
+</ol>
+<h3 id="uart-and-jtag">UART and JTAG<a class="headerlink" href="#uart-and-jtag" title="Permanent link">&para;</a></h3>
+<p><img alt="Step 4, UART and JTAG: the FT4232H adapter and the JTAG-HS3 cable picked from the PC's scan" src="../images/tutorial/05b-step-wiring-uart-jtag.png" /></p>
+<ol>
+<li><strong>Serial adapter</strong>: the adapters the agent found on <code>lab-pc-4</code>, with their <code>ttyUSB</code> names to
+    help you tell them apart. Greyed entries are already used by another board. Pick the board's:
+    <code>FTDI FT4232H Device FT7QX2B1 /dev/ttyUSB1</code>. The wizard stores its stable
+    <code>/dev/serial/by-id/...</code> path, never the <code>ttyUSB</code> name.</li>
+<li>If the adapter is not listed (not plugged in yet), choose <strong>Not plugged in yet — type its
+    path</strong> and type the <code>/dev/serial/by-id/...</code> path.</li>
+<li><strong>JTAG cable</strong>: the cables the agent found. Pick the board's, or <strong>Not listed / not plugged in
+    yet</strong>; the JTAG connection is recorded either way.</li>
+</ol>
+<p>The wizard checks what you type. A <code>/dev/ttyUSB1</code> path, for example, is refused, because those
+numbers change across reboots:</p>
+<p><img alt="The UART section refusing /dev/ttyUSB1: use the /dev/serial/by-id/ path" src="../images/tutorial/06-step-wiring-error.png" /></p>
+<p>Any problem keeps you on the step, with a red line at the top saying how many are left and each
+one under its field. Fix it and press <strong>Next</strong> again.</p>
+<h3 id="sd-mux">SD mux<a class="headerlink" href="#sd-mux" title="Permanent link">&para;</a></h3>
+<p>This tutorial's Setup has no SD card, so this section is not shown. A Setup that boots from an
+SD card through a mux, such as <strong>soc-sdmux</strong>, adds an <strong>SD mux</strong> section. Its dropdown lists the
+SD muxes the PC's scan sees, each marked with its NetBox name if it has one and greyed if
+another board uses it (without a recent scan, it lists the muxes already in NetBox). Pick the
+board's mux: one already in NetBox is cabled to its <code>DUT</code> interface; one the scan found but
+NetBox lacks is added from the scan's details, with the name and device type you give it. If the
+mux is not listed, choose <strong>A new SD mux</strong> and type its <strong>name</strong> (filled in as <code>&lt;board&gt;-sdmux</code>),
+<strong>device type</strong>, <strong>USB serial</strong>, the <strong>/dev/sg*</strong> device on the PC that switches it, and the
+card's <strong>boot partition</strong> through it (e.g. <code>/dev/disk/by-id/usb-...-part1</code>).</p>
+<h3 id="ethernet">Ethernet<a class="headerlink" href="#ethernet" title="Permanent link">&para;</a></h3>
+<p><img alt="Step 4, Ethernet: address 192.0.2.87/24" src="../images/tutorial/05c-step-wiring-ethernet.png" /></p>
+<ol>
+<li><strong>IP address</strong>: <code>192.0.2.87/24</code>, with the prefix length. It becomes the board's primary IP,
+    which is the target address in the exporter config.</li>
+<li>Or pick a <strong>Prefix</strong> and press <strong>Next free</strong> to fill in its first free address.</li>
+</ol>
+<p>The wizard says if the address belongs to another device, and asks you to tick a warning if no
+prefix in NetBox contains it. <strong>Next</strong>.</p>
+<h2 id="step-5-review-and-create">Step 5: Review and Create<a class="headerlink" href="#step-5-review-and-create" title="Permanent link">&para;</a></h2>
+<p><img alt="Step 5: the list of everything Create will do" src="../images/tutorial/07-step-review.png" /></p>
+<p>The Review lists, in order, every object Create will add and every cable it will connect, plus
+any warnings you ticked on the way. A new plug's line shows its power type and settings. Nothing
+has been written yet. Use <strong>Back</strong> or the step links to change anything.</p>
+<p>Press <strong>Create</strong> once. If the draft changed since the page was opened (say, in another tab),
+Create refuses and shows the plan again. Everything is written in one go: if any part fails (say someone cabled that
+outlet a minute ago), nothing is kept and the wizard sends you back to the step that needs
+another look. The new board starts in state <strong>Onboarding</strong>.</p>
+<h2 id="finish-on-the-support-pc">Finish on the support PC<a class="headerlink" href="#finish-on-the-support-pc" title="Permanent link">&para;</a></h2>
+<p>Create takes you to the board's <strong>Finish</strong> page. It lists what is left to do on the support PC.
+Each item ticks itself off when the PC's agent reports it done (every five minutes), and the
+page refreshes by itself every 30 seconds. You can come back to it later with the <strong>Finish setup</strong> button on the Board page.</p>
+<p><img alt="The Finish page right after Create: the agent is installed; the config, place and checks are still to do" src="../images/tutorial/08-finish.png" /></p>
+<p>On <code>lab-pc-4</code>:</p>
+<ol>
+<li>
+<p><strong>Install the agent.</strong> Already ticked here: <code>lab-pc-4</code> runs it. On a new PC, follow
+    <a href="../agent-and-api/#installing-the-agent-on-a-support-pc">Installing the agent on a support PC</a>.
+    The item ticks when the PC sends its first scan.</p>
+</li>
+<li>
+<p><strong>Exporter config</strong> and 3. <strong>Coordinator place</strong> need nothing from you. The wizard created the
+    board <strong>managed</strong>, so <code>lab-pc-4</code>'s agent writes the exporter config from NetBox, restarts the
+    board's exporter, and creates the coordinator place and its tags on its next run (see
+    <a href="../operations/#managed-boards">Managed boards</a>). Both items show "The agent writes it from
+    NetBox" and "The agent creates it", with no command to copy, and tick together when the board's
+    <strong>Apply</strong> status is <strong>In sync</strong>. While the board is <strong>Pending</strong> or <strong>Failed</strong>, the item shows
+    the agent's message, for example "waiting for the agent" before its first run, or "waiting for place zcu102-ad9081-b to be released" when a CI job holds the place.</p>
+<p>The agent's config for this board looks like this (you can also print it by hand with
+<code>adi-lg agent render zcu102-ad9081-b</code>, which is how an unmanaged board is done):</p>
+<div class="highlight"><pre><span></span><code><span class="nt">ZCU102_AD9081</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">NetworkService</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NetworkService</span>
+<span class="w">    </span><span class="nt">address</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.0.2.87</span>
+<span class="w">    </span><span class="nt">username</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">root</span>
+<span class="w">    </span><span class="nt">password</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">analog</span>
+<span class="w">  </span><span class="nt">RawSerialPort</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">RawSerialPort</span>
+<span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/dev/serial/by-id/usb-FTDI_FT4232H_Device_FT7QX2B1-if01-port0</span>
+<span class="w">    </span><span class="nt">speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">115200</span>
+<span class="w">  </span><span class="nt">XilinxDeviceJTAG</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XilinxDeviceJTAG</span>
+<span class="w">    </span><span class="nt">root_target</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="w">  </span><span class="nt">XilinxVivadoTool</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">XilinxVivadoTool</span>
+<span class="w">    </span><span class="nt">vivado_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/tools/Xilinx/2025.1/Vivado</span>
+<span class="w">    </span><span class="nt">xsdb_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="w">  </span><span class="nt">HomeAssistantOutlet</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">cls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">HomeAssistantOutlet</span>
+<span class="w">    </span><span class="nt">entity_id</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">switch.lab_plug_4</span>
+<span class="w">    </span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="s">'{{</span><span class="nv"> </span><span class="s">env["HOMEASSISTANT_URL"]</span><span class="nv"> </span><span class="s">}}'</span>
+<span class="w">    </span><span class="nt">token</span><span class="p">:</span><span class="w"> </span><span class="s">'{{</span><span class="nv"> </span><span class="s">env["HOMEASSISTANT_TOKEN"]</span><span class="nv"> </span><span class="s">}}'</span>
+<span class="c1"># needs env: HOMEASSISTANT_URL, HOMEASSISTANT_TOKEN</span>
+</code></pre></div>
+<p>The <code># needs env:</code> line names the variables the exporter must have. Put their values in a
+root-only environment file, e.g. <code>/etc/labgrid/power.env</code> (mode 600), and load it into the
+exporter's systemd unit with an <code>EnvironmentFile=</code> drop-in. labgrid-plugins'
+<code>onboarding-a-lab-host.rst</code> covers the exporter unit itself.</p>
+</li>
+<li>
+<p><strong>Checks pass.</strong> Every item of checks 1 and 2 must pass; see below for the unknowns that
+    are accepted. Until then the item lists what still blocks <strong>Mark active</strong>, one line per
+    item, e.g. "uart UART0: ... is not on host".</p>
+</li>
+</ol>
+<h3 id="reading-the-checks">Reading the checks<a class="headerlink" href="#reading-the-checks" title="Permanent link">&para;</a></h3>
+<p>After the agent's next run, each item shows what it found. Here the agent has seen the board
+before it has applied the config and created the place:</p>
+<p><img alt="The Finish page after the first agent report: no exporter config serves the place; the place does not exist" src="../images/tutorial/09-finish-first-report.png" /></p>
+<ul>
+<li>"no exporter config on this host serves the place" and "place does not exist on the coordinator"
+  mean the agent has not applied the board yet (the items say "waiting for the agent"). The Apply panel on the Board page says why:
+  Pending (for example, a CI job holds the place) or Failed, with the reason.</li>
+<li>Check 2 lists anything NetBox expects on the PC that is not there, for example
+  "... is not on host" when the UART adapter is unplugged or its path in NetBox is wrong.</li>
+</ul>
+<p>Fix what the items name and wait for the next run, or run <code>adi-lg agent once</code> on the PC to
+check now. Once the agent has applied the board (<strong>In sync</strong>), all four items are ticked and <strong>Mark
+active</strong> unlocks:</p>
+<p><img alt="The Finish page with every item ticked and Mark active unlocked" src="../images/tutorial/10-finish-configured.png" /></p>
+<p><strong>Mark active</strong> unlocks when every item of checks 1 and 2 passes; only what the agent cannot
+check yet may stay unknown:</p>
+<ul>
+<li><strong>Power</strong> is always "not checked in phase 1", so check 2 shows <strong>Unknown</strong>. The page says
+  "Power is not checked yet (agent phase 1)." under item 4.</li>
+<li>For a board without a chip, the coordinator catalog check is skipped, and the page says
+  "No chip, so the catalog check is skipped."</li>
+</ul>
+<p>Any other unknown, drift or failure keeps it locked. Press <strong>Mark active</strong> to move the board
+from Onboarding to Active. It needs the change board permission.</p>
+<h2 id="look-at-the-result">Look at the result<a class="headerlink" href="#look-at-the-result" title="Permanent link">&para;</a></h2>
+<p>The board's <strong>Connections</strong> tab draws everything cabled to it: the plug on the left, the support
+PC with each port and its serial path on the right, and the IP address.</p>
+<p><img alt="The Connections tab for zcu102-ad9081-b" src="../images/tutorial/11-connections.png" /></p>
+<p>Mark active takes you to the Board page, now in state <strong>Active</strong>. It shows the Setup, support
+PC, template variables, the latest checks and the <strong>Apply</strong> panel (managed, status, message, the applied hash and when it was applied). <strong>DUT lab →
+Boards</strong> lists every board with its checks, and <strong>DUT lab → Hosts</strong> shows each support PC's last
+report.</p>
+<p><img alt="The Board page for zcu102-ad9081-b" src="../images/tutorial/12-board.png" /></p>
+<p>To see what NetBox tells the agent about the board, ask the spec API. <code>missing</code> is empty when
+the board has everything its Setup needs:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="nv">$TOKEN</span><span class="s2">"</span><span class="w"> </span>https://netbox.example.org/api/plugins/dut/specs/zcu102-ad9081-b/<span class="w"> </span><span class="p">|</span><span class="w"> </span>jq<span class="w"> </span><span class="s1">'.missing, .tags'</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">[]</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="nt">"boot-strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BootZynqMPJTAG"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"carrier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"zcu102"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"daughter-board"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ad9081"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"board-location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lab"</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="if-the-agent-proposes-a-change">If the agent proposes a change<a class="headerlink" href="#if-the-agent-proposes-a-change" title="Permanent link">&para;</a></h2>
+<p>When the agent finds something NetBox doesn't know, for example a serial path or IP that
+differs, it raises a <strong>proposal</strong> instead of editing NetBox. Open it from the Board page or
+<strong>DUT lab → Proposals</strong>, compare "found" with "NetBox", and click <strong>Apply</strong> to make the edit as
+yourself (it shows in the change log) or <strong>Dismiss</strong> to drop it.</p>
+<h2 id="doing-it-by-hand">Doing it by hand<a class="headerlink" href="#doing-it-by-hand" title="Permanent link">&para;</a></h2>
+<p>The wizard covers one board with one power connection, one UART, at most one JTAG cable and SD
+mux, and its Ethernet address. For anything else (a second power input, a patch panel, editing a
+board that exists) make the same objects in NetBox directly. <a href="../data-model/">How a lab is described in
+NetBox</a> has the conventions; in short:</p>
+<ol>
+<li><strong>Support PC</strong>: a device named after the PC's short hostname, role <code>labgrid-console-server</code>.
+    For each USB cable from a board, a console server port on it. A UART port gets the custom
+    field <strong>Labgrid serial device path</strong> set to its <code>/dev/serial/by-id/...</code> path; a JTAG port gets
+    the cable's USB serial in the same field (and in its description, for reading).</li>
+<li><strong>Power</strong>: a device per plug or PDU, role <code>labgrid-power</code>, with power outlets. Name each
+    outlet after the power type's outlet answer (a PDU's outlet number, e.g. <code>5</code>, not
+    <code>Outlet 5</code>), because labgrid reads the answer from the outlet's name; a single plug has one
+    outlet named <code>1</code>, which labgrid reads as the whole plug. Its custom field <strong>Labgrid power control</strong> holds the power
+    type and the settings that identify the device, e.g.
+    <code>{"type": "homeassistant", "entity_id": "switch.lab_plug_4"}</code> or
+    <code>{"type": "apc", "address": "pdu1"}</code>, never the outlet, and never a URL, token or password.</li>
+<li><strong>Board</strong>: a device named after the place, role <code>dut</code>, with custom fields <strong>Carrier</strong> and
+    <strong>Daughter board / chip</strong>. Its ports come from the device type: console ports <code>UART</code> and
+    <code>JTAG...</code>, a power port, an interface.</li>
+<li><strong>Cables</strong>: board <code>UART</code> and <code>JTAG</code> to the PC's console server ports, the board's power port
+    to the outlet.</li>
+<li><strong>IP</strong>: an IP address on the board's interface, made the device's primary IP.</li>
+<li><strong>Board record</strong>: <strong>DUT lab → Boards → Add</strong> with the device, Setup, exporter host (the PC),
+    template variables and state.</li>
+</ol>
+<p>Then finish on the support PC as above: the Board page has no Finish link for a board that is
+not Onboarding, but <code>adi-lg agent render</code> works for any board in NetBox.</p>
+<p>labgrid-plugins' <code>adi-lg netbox add-hardware</code> asks similar questions in a terminal and writes
+the same objects (<code>docs/source/user-guide/netbox-onboarding.rst</code> in labgrid-plugins).</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "content.code.copy", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

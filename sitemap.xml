@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+         <loc>https://tfcollinsinc.github.io/netbox-dut-docs/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://tfcollinsinc.github.io/netbox-dut-docs/agent-and-api/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://tfcollinsinc.github.io/netbox-dut-docs/data-model/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://tfcollinsinc.github.io/netbox-dut-docs/operations/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://tfcollinsinc.github.io/netbox-dut-docs/tutorial-add-a-board/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+</urlset>
